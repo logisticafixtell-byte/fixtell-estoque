@@ -1,0 +1,17 @@
+FIXTELL ESTOQUE — PACOTE DE TESTE PARA RENDER
+
+ATENÇÃO: pacote isolado de demonstração. Não contém o banco de dados local, produtos, histórico nem usuários reais. Não substitua sua pasta local por este pacote.
+
+Arquivos: app/main.py, app/templates/index.html, requirements.txt. O banco SQLite é criado vazio na primeira inicialização da nuvem.
+
+No Render configure:
+Build Command: pip install -r requirements.txt
+Start Command: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+
+Environment Variables obrigatórias:
+FIXTELL_TEST_LOGIN = teste
+FIXTELL_TEST_PASSWORD = crie uma senha exclusiva com pelo menos 16 caracteres. Não reutilize senha pessoal.
+
+Depois do deploy, entre com o login teste e a senha definida acima. Esta instância é apenas para teste visual/funcional. O plano gratuito do Render pode suspender o serviço e o disco local é efêmero; dados criados durante o teste podem ser perdidos em reinicializações/deploys. Não use dados reais nem importe planilhas oficiais.
+
+Limitação de segurança: esta é uma demonstração isolada. A interface possui controles de perfil no cliente e ainda não passou por auditoria de autorização por operação no servidor. Não use como sistema operacional de estoque nem publique dados confidenciais.
